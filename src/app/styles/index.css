@@ -1,0 +1,114 @@
+:root {
+  --panel-bg: #ffffff;
+  --panel-text: #222222;
+  --input-search: #ffffff;
+  --input-text: #000000;
+  --input-border: #000000;
+  --identificator-color: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel-bg: #222222;
+    --panel-text: #eeeeee;
+    --input-search: #333333;
+    --input-text: #ffffff;
+    --input-border: #888888;
+    --identificator-color: #cccccc;
+  }
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+
+.container {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.map {
+  width: 100%;
+  height: 95%;
+  position: absolute;
+  transition: height 0.4s ease;
+}
+
+.panel {
+  position: absolute;
+  padding: 16px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: auto;
+  transition: height 0.3s ease, background 0.3s ease, color 0.3s ease;
+  z-index: 1000;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  background: var(--panel-bg);
+  color: var(--panel-text);
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background: var(--input-search);
+  color: var(--input-text);
+  box-sizing: border-box;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.grid-item {
+  height: 80px;
+  border-radius: 8px;
+}
+
+.grid-item:nth-child(1) {
+  background: #ffadad;
+}
+.grid-item:nth-child(2) {
+  background: #ffd6a5;
+}
+.grid-item:nth-child(3) {
+  background: #fdffb6;
+}
+.grid-item:nth-child(4) {
+  background: #caffbf;
+}
+.grid-item:nth-child(5) {
+  background: #9bf6ff;
+}
+.grid-item:nth-child(6) {
+  background: #a0c4ff;
+}
+
+.full-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.identificator {
+  width: 40px;
+  height: 5px;
+  background: var(--identificator-color);
+  border-radius: 3px;
+  margin: 0px auto;
+}
